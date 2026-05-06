@@ -1,0 +1,143 @@
+AME AI Profiler Spec — Session Notes (2026-03-04)
+==================================================
+Participants: Vic, Ian, Claude
+Working doc: docs/plans/ai-profiler-spec.md
+
+This session continued from a previous conversation that ran out of context.
+The spec was already drafted with seeds-as-nodes, updated data model, and
+questions for Vic. This session refined the spec further through live
+discussion with Vic and Ian together.
+
+
+DECISIONS MADE
+--------------
+
+1. Fourth Question Added
+   The system now exists to answer four questions, not three:
+   - Who am I becoming? (Identity)
+   - Who are my people? (Relationship)
+   - Where do I belong? (Place/Community)
+   - Where do I put my energy? (Action) — NEW
+
+   Q4 captures three layers from the same conversation:
+   - Passion: what lights them up (high emotional density seeds)
+   - Purpose: why it matters beyond self (VALUE seeds with mission alignment)
+   - Collaboration potential: what they're building/need/offer (Solid/Liquid seeds with directionality)
+
+   Q4 is what makes matching actionable — without it the system surfaces
+   affinity but not collaboration.
+
+2. 3d-force-graph Replaces Cytoscape.js
+   Researched 9+ libraries. 3d-force-graph won decisively:
+   - Built on Three.js (already in project via Globe.GL)
+   - Same maintainer (vasturiano) as Globe.GL
+   - Native 3D force-directed layout
+   - Full per-node customisation via nodeThreeObject()
+   - Seed visual grammar maps directly to Three.js materials:
+     * Colour = foundation type (Gold/Blue/Green/Red)
+     * Opacity = matter state (MeshPhongMaterial transparent)
+     * Size = emotional density (geometry radius)
+   - three-forcegraph variant can embed into Globe.GL scene later
+   - New component: ForceGraph3D.vue replaces InteractiveCytoscapeMany.vue
+
+   Libraries considered and rejected:
+   - Neo4j: database not viz library
+   - Sigma.js: 2D only
+   - cosmos.gl: 2D only
+   - vis.js Graph3d: charts not graph networks
+   - Reagraph: React only
+   - deck.gl: geospatial focus, graph is secondary
+   - AntV G6: 3D is extension, brings own renderer
+   - Raw Three.js: too much effort for what 3d-force-graph provides
+
+3. AI Models Updated
+   - Voice: gpt-realtime-mini-2025-12-15 (was gpt-4o-realtime-preview)
+   - Chat: gpt-5-mini-2025-08-07 (was gpt-4o-mini)
+   - Embeddings: text-embedding-3-small, 1536-dim (was ada-002)
+
+4. Data Flow Section Written (Section 7)
+   Major new section mapping the profiler's data architecture to Vic's
+   Affinity Mapping Evolutionary Meaning Curve (21-element diagram).
+
+   Key clarifications reached with Vic:
+
+   a) Two layers in the diagram:
+      - Pipeline stages (boxes): Raw Data → Information → Conversation →
+        Comprehension → Community
+      - 21 Elements (numbered dots): what's emerging at each stage, grouped
+        into Core Concepts, Process Flow, Value System, Matter States
+
+   b) Mental/Emotional/Spiritual are NOT sequential stages. They operate
+      simultaneously throughout the entire flow. Every piece of data at
+      every stage has all three dimensions.
+
+   c) The feedback loop: Community → Regenerated Data (Plasma) → back into
+      Information. NOT through the Mental/Emotional/Spiritual track. The
+      regenerated data is a higher-order input — community-level patterns
+      that enrich future conversations for everyone.
+
+   d) The Field of Trust (Element 21) is an emergent property — a protective
+      enclosure around Community that arises when the entire meaning curve
+      has been traversed with integrity. It is NOT a metric, threshold, or
+      feature the software produces. The AME can only steward data through
+      each stage honestly. If the curve has integrity at every stage, the
+      Field of Trust either emerges or it doesn't.
+
+      Vic's definition: "The Field of Trust is visually represented by a
+      protective bubble that completely encloses the final Community stage.
+      This is not an input to Community but rather an emergent property — a
+      defining characteristic that arises when a group successfully navigates
+      the entire process from raw data to mutual comprehension."
+
+
+SPEC STRUCTURE (as of end of session)
+--------------------------------------
+
+1.  Vision & Goals (incl. four questions)
+2.  Interaction Modes (voice/chat, model specs)
+3.  Conversational Design (persona, opening questions, Four Distinctions, Why-Cards, gates)
+4.  Session Flow (onboarding, returning, matter states)
+5.  System Prompt Architecture
+6.  Data Model (Supabase schema: profiles, conversations, four_foundations, embeddings)
+7.  Data Flow — The Evolutionary Meaning Curve (NEW)
+    7.1  The Two Layers of the Diagram
+    7.2  The Five Stages and Their Elements
+    7.3  The Three Dimensions (Mental, Emotional, Spiritual)
+    7.4  The Feedback Loop — Regenerated Data
+    7.5  Element 21: The Field of Trust
+    7.6  What Gets Stored From a Single Conversation
+    7.7  Concrete Example (Aroha)
+    7.8  How Data Matures Across Conversations
+    7.9  What Lives Where — The Three Tables
+8.  Seeds as Graph Nodes (seed model, visual grammar, lifecycle, schema, extraction)
+9.  Integration with Existing AME (ProfilePanel, 3d-force-graph, recommendations)
+10. Open Questions for Vic & Ian
+11. Build Sequence
+
+
+OPEN QUESTIONS FOR VIC (in spec Section 10)
+--------------------------------------------
+
+Q1: Validate seed-as-node model — is Four Foundations + matter state sufficient?
+Q2: The 22 Archetypal Domains — need the full enumerated list
+Q3: Gate 0 placement in onboarding
+Q4: V-Crystal — which gate does shadow work start?
+Q5: Gas-state seed visibility on community map
+Q6: Community Signature generation trigger
+Q7: 13 Micro Dimensions vs 10 Profiling Dimensions — both from start?
+
+OPEN QUESTIONS FOR IAN (in spec Section 10)
+--------------------------------------------
+
+Q8:  Migration from 3-layer chips (option C recommended: archive + fresh start)
+Q9:  Conversation history storage (Supabase JSONB vs Storage)
+Q10: Realtime during profiling (live seed broadcast vs batched)
+Q11: Seed extraction — inline vs separate API call
+
+
+MEMORY UPDATED
+--------------
+
+Files at ~/.claude/projects/.../memory/:
+- MEMORY.md — high-level project state
+- ai-profiler-notes.md — detailed spec notes, framework concepts, build order
